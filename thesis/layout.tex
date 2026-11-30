@@ -2,8 +2,11 @@
 \definecolor{Hochschulblau}{HTML}{008DC7}
 \colorlet{TitelBlau}{Hochschulblau!70!black}
 
+% Gemeinsame Serifenschrift für Überschriften
+\setkomafont{disposition}{\normalcolor\rmfamily\bfseries}
+
 % Kapitelanfänge
-\setkomafont{chapter}{\rmfamily\bfseries\linespread{1}\fontsize{24}{28}\selectfont}
+\setkomafont{chapter}{\linespread{1}\fontsize{24}{28}\selectfont}
 \RedeclareSectionCommand[beforeskip=4mm,afterskip=8mm,afterindent=false]{chapter}
 \renewcommand*{\chapterformat}{\textcolor{TitelBlau}{\thechapter\autodot}\enskip}
 \AddToHook{cmd/chapterlinesformat/after}{%
@@ -11,7 +14,7 @@
     {\color{black!25}\hrule height 0.4pt}}
 
 % Abschnitte
-\setkomafont{section}{\sffamily\bfseries\linespread{1}\fontsize{12.5}{16}\selectfont}
+\setkomafont{section}{\linespread{1}\fontsize{14}{17}\selectfont}
 \RedeclareSectionCommand[
     beforeskip=5mm plus 1mm minus 0.5mm,afterskip=2mm,afterindent=false
 ]{section}
@@ -20,12 +23,17 @@
 % Inhaltsverzeichnis
 \setkomafont{chapterentry}{\normalfont\large\bfseries}
 \DeclareTOCStyleEntry[
-    beforeskip=1.25em,numwidth=7mm,entrynumberformat=\textcolor{TitelBlau}
+    beforeskip=1.25em,numwidth=7mm,pagenumberwidth=2.5em,
+    entrynumberformat=\textcolor{TitelBlau}
 ]{chapter}{chapter}
 \DeclareTOCStyleEntry[
     indent=7mm,numwidth=9mm,beforeskip=1.5pt,raggedentrytext,
     linefill={\TOCLineLeaderFill[\textcolor{black!45}{.}]}
 ]{section}{section}
+
+% Unnummerierte Kapitel
+\deftocheading{lof}{\addchap{#1}}
+\deftocheading{lot}{\addchap{#1}}
 
 % Kolumnentitel auf Folgeseiten und Seitenzahl am rechten Rand
 \clearpairofpagestyles
