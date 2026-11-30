@@ -40,12 +40,12 @@
     \begin{minipage}[c][72mm][c]{108mm}
         \centering
         \ifdefvoid{\titelfoto}{%
-            \setlength{\fboxsep}{0pt}%
-            \fcolorbox{black!22}{white}{%
-                \parbox[c][\dimexpr72mm-2\fboxrule\relax][c]
-                    {\dimexpr\linewidth-2\fboxrule\relax}{%
-                    \centering\sffamily\small\color{TitelGrau}%
-                    Platzhalter für Versuchsaufnahme}}%
+            \includegraphics[trim={8mm 9mm 8mm 9mm},clip,width=96mm,height=57mm,keepaspectratio,
+                alt={Grundriss zweier Räume mit acht Messstrahlen von einem gemeinsamen Standpunkt}]
+                {titelgrafik-raumkartierung.pdf}\par
+            \vspace{2.5mm}%
+            {\sffamily\fontsize{8.5}{11}\selectfont\color{TitelGrau}%
+                Eigene Darstellung~\cite{bornemannTitelgrafik2026}\par}%
         }{%
             \includegraphics[width=\linewidth,height=72mm,keepaspectratio,
                 alt={Versuchsaufnahme zur 2D-Innenraumkartierung}]{\titelfoto}%
