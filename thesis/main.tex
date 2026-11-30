@@ -1,0 +1,42 @@
+\documentclass[
+    a4paper,
+    11pt,
+    oneside,
+    open=any,
+    headings=normal
+]{scrreprt}
+
+\input{metadata}
+\input{preamble}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\input{frontmatter/titlepage}
+
+\pagenumbering{Roman}
+\hypersetup{pageanchor=true}
+\input{frontmatter/zusammenfassung}
+\input{frontmatter/abstract}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\input{chapters/01_einleitung}
+\input{chapters/02_grundlagen}
+\input{chapters/03_untersuchungsdesign}
+\input{chapters/04_handheld_prototyp}
+\input{chapters/05_kartenverfahren_und_simulation}
+\input{chapters/06_evaluation}
+\input{chapters/07_diskussion}
+\input{chapters/08_fazit_und_ausblick}
+
+\addchap{Literaturverzeichnis}
+\printbibliography[heading=none]
+
+\appendix
+\input{appendix/anhang}
+\input{appendix/eigenstaendigkeit}
+
+\end{document}
+

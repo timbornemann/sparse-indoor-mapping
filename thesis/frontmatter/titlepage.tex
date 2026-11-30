@@ -1,0 +1,73 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\singlespacing
+\raggedright
+\setlength{\parskip}{0pt}
+\colorlet{TitelTinte}{black}
+\colorlet{TitelGrau}{black!70}
+\definecolor{TitelBlau}{HTML}{008DC7}
+\color{TitelTinte}
+
+\begin{minipage}[c]{0.30\linewidth}
+    \includegraphics[width=43mm,alt={\hochschule}]{external/frankfurt-uas-logo.pdf}%
+    \nocite{frankfurtUASLogo}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}
+    \raggedleft\sffamily\fontsize{9.5}{13}\selectfont
+    {\bfseries \fachbereich\par}
+    Studiengang \studiengang\par
+\end{minipage}\par
+\vspace{7mm}
+{\color{black!25}\hrule height 0.4pt}
+
+\vspace{17mm}
+{\sffamily\fontsize{10}{13}\selectfont
+    {\bfseries\color{TitelBlau!70!black}\textls[140]{BACHELORARBEIT}}%
+    \enspace{\color{TitelGrau}zur Erlangung des akademischen Grades \mbox{\abschlussgrad}}\par}
+\vspace{4mm}
+{\rmfamily\bfseries\fontsize{37}{40}\selectfont
+    \rightskip=5mm plus 1fil\relax
+    \hyphenpenalty=10000 \exhyphenpenalty=10000
+    \arbeitstitel\par}
+\vspace{4.5mm}
+{\sffamily\fontsize{15}{20}\selectfont\color{TitelGrau}
+    \rightskip=30mm plus 1fil\relax
+    \hyphenpenalty=10000
+    \untertitel\par}
+
+\vspace{8mm plus 1fill}
+{\centering
+    \begin{minipage}[c][72mm][c]{108mm}
+        \centering
+        \ifdefvoid{\titelfoto}{%
+            \setlength{\fboxsep}{0pt}%
+            \fcolorbox{black!22}{white}{%
+                \parbox[c][\dimexpr72mm-2\fboxrule\relax][c]
+                    {\dimexpr\linewidth-2\fboxrule\relax}{%
+                    \centering\sffamily\small\color{TitelGrau}%
+                    Platzhalter für Versuchsaufnahme}}%
+        }{%
+            \includegraphics[width=\linewidth,height=72mm,keepaspectratio,
+                alt={Versuchsaufnahme zur 2D-Innenraumkartierung}]{\titelfoto}%
+        }%
+    \end{minipage}\par}
+\vspace{8mm plus 1fill}
+
+{\color{black!25}\hrule height 0.4pt}
+\vspace{5mm}
+\newcommand*{\titelfeld}[2]{%
+    {\sffamily\fontsize{9}{11}\selectfont\color{TitelGrau}#1\par}%
+    \vspace{0.8mm}%
+    {\sffamily\fontsize{12}{15}\selectfont #2\par}}
+\begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}p{0.26\linewidth}@{\hspace{6mm}}
+    >{\raggedright\arraybackslash}X@{\hspace{6mm}}
+    >{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+    \titelfeld{Verfasser}{\textbf{\verfasser}}
+    & \titelfeld{Referent}{\erstpruefer}
+    & \titelfeld{Bearbeitungsbeginn}{\arbeitsbeginn} \\[3.5mm]
+    \titelfeld{Matrikelnummer}{\matrikelnummer}
+    & \titelfeld{Korreferent}{\zweitpruefer}
+    & \titelfeld{Abgabedatum}{\abgabedatum}
+\end{tabularx}\par
+\end{titlepage}

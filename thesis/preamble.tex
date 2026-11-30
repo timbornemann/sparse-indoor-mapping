@@ -1,0 +1,39 @@
+% Sprachen und Anführungszeichen im Literaturverzeichnis
+\usepackage[english,ngerman]{babel}
+\usepackage{csquotes}
+
+% Schriften und Zeilenabstand
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% Seitenränder und Absätze
+\usepackage[
+    top=3cm, bottom=2cm, footskip=0.9cm,
+    left=2.5cm, right=2.5cm
+]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Titelblatt mit Hochschullogo, Bild und Prüfungsangaben
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{etoolbox} % \ifdefvoid für das optionale Foto
+
+% Literatur, Links und PDF-Metadaten
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={\arbeitstitel: \untertitel},
+    pdfauthor={\verfasser},
+    pdfsubject={Bachelorarbeit Informatik}
+}
