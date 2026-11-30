@@ -8,6 +8,8 @@
 
 \input{metadata}
 \input{preamble}
+\input{commands}
+\entwurftrue 
 
 \begin{document}
 
@@ -35,12 +37,13 @@
 \input{chapters/07_diskussion}
 \input{chapters/08_fazit_und_ausblick}
 
-\addchap{Literaturverzeichnis}
+\kapitel*{Literaturverzeichnis}
 \printbibliography[heading=none]
 
 \appendix
 \input{appendix/anhang}
 \input{appendix/eigenstaendigkeit}
+\offeneliste
 
 \end{document}
 

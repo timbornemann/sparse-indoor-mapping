@@ -1,1 +1,119 @@
-\newcommand{\sensor}{MTF-01P}
+% \kapitel{evaluation}{Experimentelle Evaluation} -> \autoref{chap:evaluation}
+% \abschnitt{messdichte}{Einfluss der Messdichte} -> \autoref{sec:messdichte}
+% \kapitel*{Titel}  unnummeriert  erscheint im Inhaltsverzeichnis.
+% \abschnitt*{Titel} unnummerierte Zwischenüberschrift.
+\newcommand*{\thesisGliederung}[4]{#1{#4}\label{#2:#3}}
+\NewDocumentCommand{\kapitel}{s}{%
+    \IfBooleanTF{#1}{\addchap}{\thesisGliederung{\chapter}{chap}}}
+\NewDocumentCommand{\abschnitt}{s}{%
+    \IfBooleanTF{#1}{\section*}{\thesisGliederung{\section}{sec}}}
+
+% \frage{messpose}{Wie beeinflusst die Messpose die Kartenqualität?} -> \autoref{ff:messpose}
+\newcounter{forschungsfrage}
+\renewcommand*{\theforschungsfrage}{\Alph{forschungsfrage}}
+\newcommand*{\forschungsfrageautorefname}{Forschungsfrage}
+\NewDocumentCommand{\frage}{m m}{%
+    \par\noindent\refstepcounter{forschungsfrage}\label{ff:#1}%
+    \textbf{Forschungsfrage~\theforschungsfrage}\enspace #2\par}
+
+% \bild{kartenvergleich}{Karten desselben Testraums} -> \autoref{fig:kartenvergleich}
+% \bild[position=hier,breite=voll]{aufbau}{Versuchsaufbau}
+% \bild[position=rechts,breite=5cm]{sensor}{Sensor am Stativ}
+% \bild*[breite=2cm]{datei}{Alternativtext} setzt  Grafik an Ort und Stelle.
+\newcommand*{\standardbildbreite}{.8\linewidth}
+
+\ExplSyntaxOn
+\tl_new:N \l__thesis_bild_position_tl
+\dim_new:N \l__thesis_bild_breite_dim
+\keys_define:nn {thesis/bild} {
+    position .choices:nn = {gleitend,hier,links,rechts}
+        { \tl_set_eq:NN \l__thesis_bild_position_tl \l_keys_choice_tl },
+    breite .tl_set:N = \l__thesis_bild_breite_tl,
+    datei  .tl_set:N = \l__thesis_bild_datei_tl,
+    alt    .tl_set:N = \l__thesis_bild_alt_tl,
+    grafik .tl_set:N = \l__thesis_bild_optionen_tl,
+}
+
+\cs_new_protected:Npn \__thesis_bild_breite:n #1 {
+    \dim_set:Nn \l__thesis_bild_breite_dim {
+        \dim_min:nn {\linewidth} {
+            \str_case:VnF \l__thesis_bild_breite_tl
+                { {}{#1} {voll}{\linewidth} {halb}{.5\linewidth} }
+                {\l__thesis_bild_breite_tl}
+        }
+    }
+}
+\cs_new_protected:Npn \__thesis_grafik:n #1 {
+    \includegraphics[#1,width=\l__thesis_bild_breite_dim,keepaspectratio,
+        alt={\l__thesis_bild_alt_tl}]{\l__thesis_bild_datei_tl}
+}
+\cs_new_protected:Npn \__thesis_bild_inhalt:nnn #1#2#3 {
+    \centering
+    \exp_args:NV \__thesis_grafik:n \l__thesis_bild_optionen_tl
+    \par #1{#3}\label{fig:#2}
+}
+\cs_new_protected:Npn \__thesis_bild_fest:nn #1#2 {
+    \par\addvspace{\intextsep}\noindent
+    \begin{minipage}{\linewidth}
+        \__thesis_bild_inhalt:nnn {\captionof{figure}}{#1}{#2}
+    \end{minipage}
+    \par\addvspace{\intextsep}
+}
+\cs_new_protected:Npn \__thesis_bild_umflossen:nnn #1#2#3 {
+    \__thesis_bild_breite:n {.4\linewidth}
+    \dim_compare:nNnTF {\l__thesis_bild_breite_dim + \columnsep} < {\linewidth} {
+        \begin{wrapfigure}{#1}{\l__thesis_bild_breite_dim}
+            \setcapindent{0pt}
+            \renewcommand*{\raggedcaption}{\raggedright}
+            \__thesis_bild_inhalt:nnn {\caption}{#2}{#3}
+        \end{wrapfigure}
+    }{ \__thesis_bild_fest:nn {#2}{#3} }
+}
+\NewDocumentCommand{\bild}{s O{} m m}{
+    \keys_set:nn {thesis/bild} {position=gleitend,breite={},datei={#3},alt={#4},grafik={},#2}
+    \IfBooleanTF{#1}{
+        \__thesis_bild_breite:n {\linewidth}
+        \exp_args:NV \__thesis_grafik:n \l__thesis_bild_optionen_tl
+    }{
+        \str_case:VnF \l__thesis_bild_position_tl {
+            {links}  { \__thesis_bild_umflossen:nnn {l}{#3}{#4} }
+            {rechts} { \__thesis_bild_umflossen:nnn {r}{#3}{#4} }
+        }{
+            \__thesis_bild_breite:n {\standardbildbreite}
+            \str_if_eq:VnTF \l__thesis_bild_position_tl {hier}
+                { \__thesis_bild_fest:nn {#3}{#4} }
+                {
+                    \begin{figure}[htbp]
+                        \__thesis_bild_inhalt:nnn {\caption}{#3}{#4}
+                    \end{figure}
+                }
+        }
+    }
+}
+
+% \offen{Quelle ergänzen} 
+% \entwurftrue bzw. \entwurffalse in main.tex
+\newif\ifentwurf
+\seq_new:N \g__thesis_notizen_seq
+\NewDocumentCommand{\offen}{m}{
+    \ifentwurf
+        \seq_gput_right:Nn \g__thesis_notizen_seq {#1}
+        \leavevmode\phantomsection\label{offen:\seq_count:N \g__thesis_notizen_seq}
+        {\small\sffamily\color{TitelBlau}[\textbf{Offen}\enspace #1]}
+    \else
+        \mode_if_horizontal:T { \dim_compare:nNnT {\lastskip} > {0pt} {\ignorespaces} }
+    \fi
+}
+\NewDocumentCommand{\offeneliste}{}{
+    \ifentwurf
+        \seq_if_empty:NF \g__thesis_notizen_seq {
+            \addchap*{Offene~Stellen}
+            \begin{itemize}
+                \seq_map_indexed_inline:Nn \g__thesis_notizen_seq {
+                    \item ##2 \nobreakspace (S.\,\pageref{offen:##1})
+                }
+            \end{itemize}
+        }
+    \fi
+}
+\ExplSyntaxOff

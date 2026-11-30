@@ -9,7 +9,7 @@
 \color{TitelTinte}
 
 \begin{minipage}[c]{0.30\linewidth}
-    \includegraphics[width=43mm,alt={\hochschule}]{external/frankfurt-uas-logo.pdf}%
+    \bild*[breite=43mm]{external/frankfurt-uas-logo.pdf}{\hochschule}%
     \nocite{frankfurtUASLogo}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.66\linewidth}
@@ -35,23 +35,13 @@
     \hyphenpenalty=10000
     \untertitel\par}
 
-\vspace{8mm plus 1fill}
-{\centering
-    \begin{minipage}[c][72mm][c]{108mm}
-        \centering
-        \ifdefvoid{\titelfoto}{%
-            \includegraphics[trim={8mm 9mm 8mm 9mm},clip,width=96mm,height=57mm,keepaspectratio,
-                alt={Grundriss zweier Räume mit acht Messstrahlen von einem gemeinsamen Standpunkt}]
-                {titelgrafik-raumkartierung.pdf}\par
-            \vspace{2.5mm}%
-            {\sffamily\fontsize{8.5}{11}\selectfont\color{TitelGrau}%
-                Eigene Darstellung~\cite{bornemannTitelgrafik2026}\par}%
-        }{%
-            \includegraphics[width=\linewidth,height=72mm,keepaspectratio,
-                alt={Versuchsaufnahme zur 2D-Innenraumkartierung}]{\titelfoto}%
-        }%
-    \end{minipage}\par}
-\vspace{8mm plus 1fill}
+\vfill
+\begin{center}
+    \bild*[breite=15cm]{titelgrafik-raumkartierung.pdf}
+        {Grundriss zweier Räume mit acht Messstrahlen von einem gemeinsamen Standpunkt}\par
+    \footnotesize\sffamily\color{TitelGrau}Eigene Darstellung~\cite{bornemannTitelgrafik2026}
+\end{center}
+\vfill
 
 {\color{black!25}\hrule height 0.4pt}
 \vspace{5mm}
