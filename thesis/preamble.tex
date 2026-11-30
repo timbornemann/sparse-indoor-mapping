@@ -11,15 +11,15 @@
 \usepackage{setspace}
 \onehalfspacing
 
-% Seitenränder und Absätze
+% Seitenränder, Absätze und Seitenstil
 \usepackage[
-    top=3cm, bottom=2cm, footskip=0.9cm,
-    left=2.5cm, right=2.5cm
+    hmargin=28mm, top=30mm, bottom=26mm, footskip=10mm
 ]{geometry}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \clubpenalty=10000
 \widowpenalty=10000
+\usepackage{scrlayer-scrpage}
 
 % Titelblatt mit Hochschullogo, Bild und Prüfungsangaben
 \usepackage{graphicx}
@@ -37,3 +37,5 @@
     pdfauthor={\verfasser},
     pdfsubject={Bachelorarbeit Informatik}
 }
+
+\input{layout}

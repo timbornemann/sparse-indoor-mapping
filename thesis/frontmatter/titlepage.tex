@@ -1,3 +1,4 @@
+\newgeometry{hmargin=25mm,top=30mm,bottom=20mm,footskip=9mm}
 \begin{titlepage}
 \thispagestyle{empty}
 \singlespacing
@@ -5,7 +6,6 @@
 \setlength{\parskip}{0pt}
 \colorlet{TitelTinte}{black}
 \colorlet{TitelGrau}{black!70}
-\definecolor{TitelBlau}{HTML}{008DC7}
 \color{TitelTinte}
 
 \begin{minipage}[c]{0.30\linewidth}
@@ -22,7 +22,7 @@
 
 \vspace{17mm}
 {\sffamily\fontsize{10}{13}\selectfont
-    {\bfseries\color{TitelBlau!70!black}\textls[140]{BACHELORARBEIT}}%
+    {\bfseries\color{TitelBlau}\textls[140]{BACHELORARBEIT}}%
     \enspace{\color{TitelGrau}zur Erlangung des akademischen Grades \mbox{\abschlussgrad}}\par}
 \vspace{4mm}
 {\rmfamily\bfseries\fontsize{37}{40}\selectfont
@@ -71,3 +71,4 @@
     & \titelfeld{Abgabedatum}{\abgabedatum}
 \end{tabularx}\par
 \end{titlepage}
+\restoregeometry
