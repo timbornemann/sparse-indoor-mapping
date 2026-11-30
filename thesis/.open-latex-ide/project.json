@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mainDocument": "main.tex",
+  "bibliographyFile": null,
+  "documentLanguage": "auto",
+  "pdfProfile": {
+    "engine": "lualatex",
+    "kind": "latexmk"
+  },
+  "htmlProfile": {
+    "kind": "make4ht"
+  },
+  "customProfiles": [],
+  "outputDirectory": null
+}

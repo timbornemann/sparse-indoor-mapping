@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this project in your research, please cite it using this metadata."
+title: "sparse-indoor-mapping"
+authors:
+  - family-names: Bornemann
+    given-names: Tim

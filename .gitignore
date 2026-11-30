@@ -1,0 +1,21 @@
+# Private administration, working plans and local LaTeX settings
+/private/
+/thesis/local/
+
+# LuaLaTeX, Biber and latexmk output
+/thesis/build/
+/thesis/main.aux
+/thesis/main.bbl
+/thesis/main.bcf
+/thesis/main.blg
+/thesis/main.fdb_latexmk
+/thesis/main.fls
+/thesis/main.lof
+/thesis/main.log
+/thesis/main.lol
+/thesis/main.lot
+/thesis/main.out
+/thesis/main.pdf
+/thesis/main.run.xml
+/thesis/main.synctex.gz
+/thesis/main.toc
