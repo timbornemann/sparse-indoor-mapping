@@ -9,6 +9,7 @@
 \input{metadata}
 \input{preamble}
 \input{commands}
+\input{glossar}
 \entwurftrue 
 
 \begin{document}
@@ -19,6 +20,7 @@
 \pagenumbering{Roman}
 \hypersetup{pageanchor=true}
 \input{frontmatter/zusammenfassung}
+\glsresetall[\acronymtype]
 \input{frontmatter/abstract}
 \tableofcontents
 \listoffigures
@@ -28,6 +30,7 @@
 \clearpage
 
 \pagenumbering{arabic}
+\glsresetall[\acronymtype]
 \input{chapters/01_einleitung/kapitel}
 \input{chapters/02_grundlagen/kapitel}
 \input{chapters/03_untersuchungsdesign/kapitel}

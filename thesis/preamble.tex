@@ -27,6 +27,7 @@
 \usepackage{wrapfig}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage[locale=DE,mode=match]{siunitx}
 
 % Literatur, Links und PDF-Metadaten
 \usepackage[backend=biber,style=ieee,defernumbers=true]{biblatex}
@@ -37,5 +38,11 @@
     pdfauthor={\verfasser},
     pdfsubject={Bachelorarbeit Informatik}
 }
+
+% Verzeichnisse mit LuaLaTeX selbst sortieren
+\PassOptionsToPackage{nolocale}{datatool-base}
+\usepackage[acronym,section=section,style=long,nonumberlist,nogroupskip,nopostdot]{glossaries}
+\newglossary*{einheiten}{Einheiten}
+\makenoidxglossaries
 
 \input{layout}

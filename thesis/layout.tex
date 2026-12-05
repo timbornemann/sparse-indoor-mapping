@@ -46,6 +46,16 @@
 \setkomafont{pagenumber}{\normalfont\sffamily\small\color{black!75}}
 \pagestyle{scrheadings}
 
+% Glossarlinks übernehmen Textfarbe.
+\renewcommand*{\glsdohyperlinkhook}[2]{\hypersetup{linkcolor=.}}
+\newglossarystyle{begriffsverzeichnis}{%
+    \setglossarystyle{long}%
+    \renewenvironment{theglossary}
+        {\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}%
+            @{\hspace{1em}}>{\raggedright\arraybackslash}p{\dimexpr.68\linewidth-1em\relax}@{}}}
+        {\end{longtable}}}
+\setglossarystyle{begriffsverzeichnis}
+
 %  Quellenbeleg verlinkt auf seinen Eintrag.
 \DeclareFieldFormat{beleglink}{%
     \DeclareFieldAlias{bibhyperref}{noformat}%

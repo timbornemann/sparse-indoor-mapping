@@ -1,0 +1,18 @@
+% Im Fließtext: \gls{imu}, \gls{occupancy-grid} oder im Plural \glspl{occupancy-grid}.
+% In Überschriften: \glstitel{imu}{IMU}. Jeder verwendete Eintrag erscheint einmal.
+
+\newacronym{gnss}{GNSS}{Global Navigation Satellite System}
+\newacronym{imu}{IMU}{Inertial Measurement Unit}
+\newacronym{lidar}{LiDAR}{Light Detection and Ranging}
+\newacronym{tof}{ToF}{Time of Flight}
+
+\newglossaryentry{manhattan-world}{
+    name={Manhattan-World-Annahme},
+    description={Annahme, dass Wände im Grundriss entlang zweier zueinander senkrechter Hauptrichtungen verlaufen.}}
+\newglossaryentry{occupancy-grid}{
+    name={Occupancy Grid},
+    plural={Occupancy Grids},
+    description={Rasterkarte, die für jede Zelle die Wahrscheinlichkeit angibt, dass sie belegt ist.}}
+
+% Einheiten erscheinen ab erster Verwendung: \messwert{12.5}{cm}.
+\neueeinheit{cm}{\centi\metre}{Zentimeter}

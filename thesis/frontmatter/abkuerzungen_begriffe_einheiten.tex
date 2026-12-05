@@ -1,7 +1,6 @@
 \kapitel*{Abkürzungen, Fachbegriffe und Einheiten}
 
-\abschnitt*{Abkürzungen}
+\printnoidxglossary[type=\acronymtype,title={Abkürzungen}]
+\printnoidxglossary[type=main,title={Fachbegriffe}]
 
-\abschnitt*{Fachbegriffe}
-
-\abschnitt*{Einheiten}
+\ifcsvoid{@glsref@einheiten}{}{\printnoidxglossary[type=einheiten,title={Einheiten}]}

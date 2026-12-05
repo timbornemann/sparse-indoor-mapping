@@ -8,6 +8,24 @@
 \NewDocumentCommand{\abschnitt}{s}{%
     \IfBooleanTF{#1}{\section*}{\thesisGliederung{\section}{sec}}}
 
+% Überschriften verlinken den sichtbaren Wortlaut.
+\DeclareRobustCommand*{\glstitel}[2]{\glslink{#1}{#2}}
+\makeatletter
+\BeforeStartingTOC{\let\glstitel\@secondoftwo}
+\pdfstringdefDisableCommands{\let\glstitel\@secondoftwo}
+\makeatother
+
+% Einheit einzeln mit \gls{cm} oder als \messwert{12.5}{cm} setzen.
+\newcommand*{\neueeinheit}[3]{%
+    \begingroup
+    \glsnoexpandfields
+    \newglossaryentry{#1}{type=einheiten,sort={#1},name={\unit{#2}},description={#3},user1={#2}}%
+    \endgroup}
+\newcommand*{\messwert}[2]{%
+    \glslink{#2}{%
+        \glsfieldfetch{#2}{useri}{\messwerteinheit}%
+        \ExpandArgs{no}\qty{#1}{\messwerteinheit}}}
+
 % \frage{messpose}{Wie beeinflusst die Messpose die Kartenqualität?} -> \autoref{ff:messpose}
 \newcounter{forschungsfrage}
 \renewcommand*{\theforschungsfrage}{\Alph{forschungsfrage}}
