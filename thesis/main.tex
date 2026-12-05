@@ -37,8 +37,11 @@
 \input{chapters/07_diskussion/kapitel}
 \input{chapters/08_fazit_und_ausblick/kapitel}
 
-\kapitel*{Literaturverzeichnis}
-\printbibliography[heading=none]
+\kapitel*{Quellenverzeichnis}
+\printbibliography[heading=subbibliography,title={Fachliteratur},notkeyword=bildquelle]
+\begin{refcontext}[labelprefix=B]
+    \printbibliography[heading=subbibliography,title={Bildnachweise},keyword=bildquelle]
+\end{refcontext}
 
 \appendix
 \input{appendix/anhang}
