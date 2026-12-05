@@ -1,6 +1,7 @@
-% Blauton für Titelblatt und Kapitelnummern
+% Blauton für Titelblatt, Kapitelnummern und Verweise
 \definecolor{Hochschulblau}{HTML}{008DC7}
 \colorlet{TitelBlau}{Hochschulblau!70!black}
+\hypersetup{allcolors=.,linkcolor=TitelBlau,citecolor=TitelBlau}
 
 % Gemeinsame Serifenschrift für Überschriften
 \setkomafont{disposition}{\normalcolor\rmfamily\bfseries}
@@ -21,6 +22,7 @@
 \renewcommand*{\sectionformat}{\textcolor{black!65}{\mdseries\thesection\autodot}\enskip}
 
 % Inhaltsverzeichnis
+\BeforeStartingTOC{\hypersetup{linkcolor=.}}
 \setkomafont{chapterentry}{\normalfont\large\bfseries}
 \DeclareTOCStyleEntry[
     beforeskip=1.25em,numwidth=7mm,pagenumberwidth=2.5em,
@@ -44,5 +46,23 @@
 \setkomafont{pagenumber}{\normalfont\sffamily\small\color{black!75}}
 \pagestyle{scrheadings}
 
-% Lesbare Umbrüche bei langen Literaturangaben und Webadressen
+%  Quellenbeleg verlinkt auf seinen Eintrag.
+\DeclareFieldFormat{beleglink}{%
+    \DeclareFieldAlias{bibhyperref}{noformat}%
+    \bibhyperref{#1}}
+\DeclareCiteCommand{\cite}
+    {}
+    {\usebibmacro{citeindex}%
+     \printtext[beleglink]{\mkbibbrackets{%
+         \ifnumequal{\value{citecount}}{1}{\usebibmacro{prenote}}{}%
+         \usebibmacro{cite}%
+         \ifnumequal{\value{citecount}}{\value{citetotal}}{\usebibmacro{postnote}}{}}}}
+    {\multicitedelim}
+    {}
+\DeclareDelimFormat{postnotedelim}{\addcomma\addnbspace}
+\AtEveryCite{\renewcommand*{\ppspace}{\addnbthinspace}}
+
+% Literaturverzeichnis mit Nummern und hängendem Einzug
+\DeclareFieldFormat{labelnumberwidth}{\textcolor{TitelBlau}{\mkbibbrackets{#1}}}
+\setlength{\bibitemsep}{.5\baselineskip}
 \AtBeginBibliography{\raggedright\urlstyle{same}}
