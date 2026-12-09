@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mainDocument": "main.tex",
   "bibliographyFile": null,
-  "documentLanguage": "auto",
+  "documentLanguage": "de-DE",
   "pdfProfile": {
     "engine": "lualatex",
     "kind": "latexmk"
