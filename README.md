@@ -6,13 +6,13 @@ Research project on 2D indoor mapping with sparse LiDAR/ToF measurements, compar
 
 | Directory | Purpose |
 | --- | --- |
-| `data/` | Raw measurements, reference geometry and simulated measurements |
-| `docs/` | Technical documentation for the system and its use |
-| `experiments/` | Experiment configurations (`configs/`) and measurement protocols (`protocols/`) |
+| `data/` | Real and simulated measurements, reference floor plans and exact simulated readings |
+| `docs/` | Technical documentation|
+| `experiments/` | Reusable configurations (`configs/`) and measurement protocols (`protocols/`) |
 | `firmware/esp32/` | Firmware for the prototype |
 | `hardware/` | Schematics and materials |
-| `results/` | run(series), figures and summary tables |
-| `software/` | Simulation (`simulation/`), mapping (`mapping/`), evaluation (`analysis/`) and automated experiment runs (`benchmark/`) |
+| `results/` | Experiment runs, figures and summary tables |
+| `software/` | Room generation, sensor simulation, reconstruction, evaluation, experiment control and visualization|
 | `thesis/` | LaTeX manuscript, bibliography and figures used in the thesis |
 
 ## License
