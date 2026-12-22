@@ -100,7 +100,7 @@ def _room_label_position(points):
     return best_point, best_distance
 
 
-def _draw_rooms(root, plan, drawing, show_rooms, show_areas):
+def _draw_rooms(root, plan, drawing, show_rooms, show_areas, sensor_position=None):
     group = ET.SubElement(root, "g", id="rooms")
     for room in plan.rooms.values():
         points = plan.get_room_points(room.room_id)
@@ -127,6 +127,12 @@ def _draw_rooms(root, plan, drawing, show_rooms, show_areas):
         size = min(20, space * drawing.scale / 3)
         if len(labels) == 3 and plan.openings:
             size = min(size, space * drawing.scale / 4)
+        if sensor_position is not None and center.distance_to(sensor_position) * drawing.scale < 80:
+            offset = min(100, space * drawing.scale / 2)
+            if sensor_position.y > center.y:
+                y += offset
+            else:
+                y -= offset
         y -= (len(labels) - 1) * size * 0.7
         for label in labels:
             font_size = min(size, 2.4 * space * drawing.scale / len(label))
@@ -252,10 +258,11 @@ def _draw_header_and_scale(root, plan, drawing, show_areas, show_openings):
     _text(group, x - 12, y + 5, f"{meters:g} m", 16, TEXT_COLOR, "end")
 
 
-def floor_plan_to_svg(plan, show_points=True, show_wall_ids=True, show_rooms=True,
-                      show_areas=True, show_openings=True, show_lengths=False):
+def _create_drawing(plan, show_rooms, show_areas, show_openings, extra_height=0,
+                    sensor_position=None):
     require_valid_floor_plan(plan)
     drawing = _Drawing(plan)
+    drawing.height += extra_height
     root = ET.Element("svg", {
         "xmlns": "http://www.w3.org/2000/svg",
         "width": "1000", "height": str(drawing.height),
@@ -265,12 +272,22 @@ def floor_plan_to_svg(plan, show_points=True, show_wall_ids=True, show_rooms=Tru
     ET.SubElement(root, "title").text = "Grundriss " + plan.floor_plan_id
     ET.SubElement(root, "rect", width="1000", height=str(drawing.height), fill="white")
     _draw_header_and_scale(root, plan, drawing, show_areas, show_openings)
-    _draw_rooms(root, plan, drawing, show_rooms, show_areas)
+    _draw_rooms(root, plan, drawing, show_rooms, show_areas, sensor_position)
+    return root, drawing
+
+
+def _draw_details(root, plan, drawing, show_points, show_wall_ids, show_openings, show_lengths):
     _draw_walls(root, plan, drawing, show_wall_ids, show_lengths)
     if show_openings:
         _draw_openings(root, plan, drawing)
     if show_points:
         _draw_points(root, plan, drawing)
+
+
+def floor_plan_to_svg(plan, show_points=True, show_wall_ids=True, show_rooms=True,
+                      show_areas=True, show_openings=True, show_lengths=False):
+    root, drawing = _create_drawing(plan, show_rooms, show_areas, show_openings)
+    _draw_details(root, plan, drawing, show_points, show_wall_ids, show_openings, show_lengths)
     ET.indent(root)
     return ET.tostring(root, encoding="unicode")
 
