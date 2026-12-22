@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800.0" viewBox="0 0 1000 800.0" font-family="Helvetica, Arial, sans-serif">
+  <title>Grundriss development_001-B-006</title>
+  <rect width="1000" height="800.0" fill="white" />
+  <g id="info">
+    <text x="40" y="45" text-anchor="start" font-size="25" fill="#182536" font-weight="bold">Grundriss development_001-B-006</text>
+    <text x="960" y="45" text-anchor="end" font-size="19" fill="#344961">Gesamtfläche  74,19 m²</text>
+    <line x1="40" y1="67" x2="960" y2="67" stroke="#ced9e2" stroke-width="1" />
+    <line x1="40" y1="762.0" x2="74" y2="762.0" stroke="#182536" stroke-width="5" />
+    <text x="86" y="767.0" text-anchor="start" font-size="16" fill="#344961">Messbare Wand</text>
+    <line x1="908.6443887581379" y1="762.0" x2="960" y2="762.0" stroke="#182536" stroke-width="2" />
+    <line x1="908.6443887581379" y1="757.0" x2="908.6443887581379" y2="767.0" stroke="#182536" stroke-width="2" />
+    <line x1="960" y1="757.0" x2="960" y2="767.0" stroke="#182536" stroke-width="2" />
+    <text x="896.6443887581379" y="767.0" text-anchor="end" font-size="16" fill="#344961">1 m</text>
+  </g>
+  <g id="rooms">
+    <polygon points="504.04970109095615,685.0 635.3412555221734,685.0 635.3412555221734,449.25579128477546 753.994272150044,449.25579128477546 753.994272150044,125.0 246.00572784995603,125.0 246.00572784995603,449.25579128477546 504.04970109095615,449.25579128477546" fill="#f1f6fa" />
+    <text x="500.0" y="280.1278956423877" text-anchor="middle" font-size="20" fill="#344961">R001</text>
+    <text x="500.0" y="308.1278956423877" text-anchor="middle" font-size="20" fill="#344961">74,19 m²</text>
+  </g>
+  <g id="walls">
+    <line x1="504.04970109095615" y1="685.0" x2="635.3412555221734" y2="685.0" stroke="#182536" stroke-width="5" data-wall="W001" />
+    <line x1="504.04970109095615" y1="685.0" x2="504.04970109095615" y2="449.25579128477546" stroke="#182536" stroke-width="5" data-wall="W002" />
+    <line x1="635.3412555221734" y1="685.0" x2="635.3412555221734" y2="449.25579128477546" stroke="#182536" stroke-width="5" data-wall="W003" />
+    <line x1="635.3412555221734" y1="449.25579128477546" x2="753.994272150044" y2="449.25579128477546" stroke="#182536" stroke-width="5" data-wall="W004" />
+    <line x1="753.994272150044" y1="449.25579128477546" x2="753.994272150044" y2="125.0" stroke="#182536" stroke-width="5" data-wall="W005" />
+    <line x1="753.994272150044" y1="125.0" x2="246.00572784995603" y2="125.0" stroke="#182536" stroke-width="5" data-wall="W006" />
+    <line x1="246.00572784995603" y1="125.0" x2="246.00572784995603" y2="449.25579128477546" stroke="#182536" stroke-width="5" data-wall="W007" />
+    <line x1="246.00572784995603" y1="449.25579128477546" x2="504.04970109095615" y2="449.25579128477546" stroke="#182536" stroke-width="5" data-wall="W008" />
+  </g>
+  <g id="openings" />
+</svg>

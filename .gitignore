@@ -20,3 +20,5 @@
 /thesis/main.synctex.gz
 /thesis/main.toc
 .idea/
+software/tests
+__pycache__/
