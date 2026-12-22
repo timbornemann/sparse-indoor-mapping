@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from software.shared.geometry.floor_plan_validation import require_valid_floor_plan
 from software.shared.geometry.openings import build_measurement_geometry, get_opening_points
 from software.shared.geometry.segment import distance_to_segment
+from software.shared.geometry.tolerance import LENGTH_TOLERANCE
 from software.shared.geometry.vector import Vector2
 from software.shared.geometry.walls import build_walls, get_wall_length
 
@@ -41,12 +42,24 @@ def _text(group, x, y, label, size, color, anchor="middle", bold=False):
 
 
 class _Drawing:
-    def __init__(self, plan):
+    def __init__(self, plan, extra_points=None):
         xs = []
         ys = []
         for point in plan.points.values():
             xs.append(point.x)
             ys.append(point.y)
+
+        # Messfehler können Punkte außerhalb des Grundrisses erzeugen.
+        if extra_points:
+            left = min(xs) - LENGTH_TOLERANCE
+            right = max(xs) + LENGTH_TOLERANCE
+            bottom = min(ys) - LENGTH_TOLERANCE
+            top = max(ys) + LENGTH_TOLERANCE
+            for point in extra_points:
+                if point.x < left or point.x > right:
+                    xs.append(point.x)
+                if point.y < bottom or point.y > top:
+                    ys.append(point.y)
 
         self.min_x = min(xs)
         self.max_y = max(ys)
@@ -259,9 +272,9 @@ def _draw_header_and_scale(root, plan, drawing, show_areas, show_openings):
 
 
 def _create_drawing(plan, show_rooms, show_areas, show_openings, extra_height=0,
-                    sensor_position=None):
+                    sensor_position=None, extra_points=None):
     require_valid_floor_plan(plan)
-    drawing = _Drawing(plan)
+    drawing = _Drawing(plan, extra_points)
     drawing.height += extra_height
     root = ET.Element("svg", {
         "xmlns": "http://www.w3.org/2000/svg",

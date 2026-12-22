@@ -3,16 +3,18 @@ import math
 from software.sensor_simulation.measurement import Measurement, ReferenceMeasurement
 from software.sensor_simulation.pose import Pose, is_valid_position
 from software.sensor_simulation.raycasting import cast_ray, get_ray_length
+from software.sensor_simulation.sensor_errors import (
+    SensorErrors,
+    _check_number,
+    create_error_generators,
+    get_beam_angle_error,
+    get_distance_error,
+    get_outlier_error,
+    is_dropout,
+)
 from software.shared.geometry.floor_plan_validation import require_valid_floor_plan
 from software.shared.geometry.openings import build_measurement_geometry
 from software.shared.geometry.tolerance import LENGTH_TOLERANCE
-
-
-def _check_number(value, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} muss eine Zahl sein.")
-    if not math.isfinite(value):
-        raise ValueError(f"{name} muss endlich sein.")
 
 
 def _check_range(min_range, max_range):
@@ -26,32 +28,58 @@ def _check_range(min_range, max_range):
             raise ValueError("Maximalreichweite zu klein.")
 
 
+def _range_status(distance, min_range, max_range):
+    if distance < 0 or distance < min_range - LENGTH_TOLERANCE:
+        return "too_close"
+    if max_range is not None and distance > max_range + LENGTH_TOLERANCE:
+        return "too_far"
+    return "valid"
+
+
 def measure(segments, pose, measurement_id, timestamp, min_range=0, max_range=None,
-            ray_length=None):
+            ray_length=None, errors=None, generators=None):
     if not isinstance(pose, Pose):
         raise ValueError("Ungültige Sensorpose.")
     _check_range(min_range, max_range)
 
-    # Auch ein zu naher Treffer verdeckt die nächste Wand.
-    hit = cast_ray(segments, pose.position, pose.yaw_deg, ray_length)
+    beam_angle = pose.yaw_deg
+    distance_error = 0
+    outlier_error = 0
+    dropout = False
+    if errors is not None:
+        if not isinstance(errors, SensorErrors):
+            raise ValueError("Ungültiges Fehlermodell.")
+        if generators is None:
+            generators = create_error_generators()
+
+        # Auch für fehlende Treffer alle Zufallswerte der Messung verbrauchen.
+        beam_angle += get_beam_angle_error(errors, generators["angle"])
+        distance_error = get_distance_error(errors, generators["distance"])
+        dropout = is_dropout(errors, generators["dropout"])
+        outlier_error = get_outlier_error(errors, generators["outlier"])
+
+    hit = cast_ray(segments, pose.position, beam_angle, ray_length)
+    reference = ReferenceMeasurement(measurement_id, timestamp, pose, beam_angle, hit)
     distance = None
-    if hit is None:
-        status = "no_hit"
-    elif hit.distance < min_range - LENGTH_TOLERANCE:
-        status = "too_close"
-    elif max_range is not None and hit.distance > max_range + LENGTH_TOLERANCE:
-        status = "too_far"
-    else:
-        status = "valid"
-        distance = hit.distance
+    status = "no_hit"
+    if hit is not None:
+        status = _range_status(hit.distance, min_range, max_range)
+
+    if status == "valid" and dropout:
+        status = "dropout"
+    if status == "valid":
+        measured = hit.distance + distance_error + outlier_error
+        status = _range_status(measured, min_range, max_range)
+        if status == "valid":
+            distance = measured
 
     measurement = Measurement(measurement_id, timestamp, pose, distance, status)
-    reference = ReferenceMeasurement(measurement_id, timestamp, pose, pose.yaw_deg, hit)
     return measurement, reference
 
 
 def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
-                    angle_step_deg=5, frequency_hz=20, min_range=0, max_range=None):
+                    angle_step_deg=5, frequency_hz=20, min_range=0, max_range=None,
+                    errors=None, seed=None):
     _check_number(start_angle_deg, "Startwinkel")
     _check_number(scan_angle_deg, "Scanwinkel")
     _check_number(angle_step_deg, "Winkelschritt")
@@ -77,6 +105,10 @@ def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
         if distance_to_start > ray_length / 2:
             ray_length += distance_to_start
 
+    generators = None
+    if errors is not None:
+        generators = create_error_generators(seed)
+
     measurements = []
     references = []
     steps = scan_angle_deg / angle_step_deg
@@ -92,7 +124,8 @@ def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
         pose = Pose(position, start_angle_deg + offset)
         timestamp = index / frequency_hz
         measurement, reference = measure(
-            segments, pose, index + 1, timestamp, min_range, max_range, ray_length
+            segments, pose, index + 1, timestamp, min_range, max_range, ray_length,
+            errors, generators
         )
         measurements.append(measurement)
         references.append(reference)
