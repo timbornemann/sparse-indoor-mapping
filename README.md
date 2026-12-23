@@ -18,6 +18,38 @@ The [sample configuration](experiments/configs/room_generator/development_001.js
 
 [Python API and examples (German)](docs/raumgenerator.md)
 
+## Sensor simulation
+
+![Flight through a rectangular room with a 270° turn at the center. Red measurements show the effects of range noise and yaw drift relative to the green reference points.](docs/sensorsimulation/examples/flight.svg)
+
+```python
+from software.room_generator.generator import generate_room
+from software.sensor_simulation.pose_errors import PoseErrors
+from software.sensor_simulation.scanner import scan_trajectory
+from software.sensor_simulation.sensor_errors import SensorErrors
+from software.sensor_simulation.trajectory import Waypoint
+from software.shared.geometry.vector import Vector2
+from software.visualization.scan_svg import save_scan_svg
+
+room = generate_room("rectangle", {"width": 10, "depth": 6})
+path = [
+    Waypoint(Vector2(1, 3)),
+    Waypoint(Vector2(5, 3), turn_deg=270),
+    Waypoint(Vector2(5, 1)),
+]
+
+measurements, references = scan_trajectory(
+    room, path, speed=1, frequency_hz=4, seed=42,
+    errors=SensorErrors(distance_std=0.08),
+    pose_errors=PoseErrors(yaw_drift_deg_s=-0.6),
+)
+
+save_scan_svg(
+    room, measurements, "flight.svg", waypoints=path, references=references,
+    show_turns=True, show_reference_hits=True, show_deviations=True,
+)
+```
+
 ## Repository layout
 
 | Directory | Purpose |

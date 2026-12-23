@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="884.1555978527447" viewBox="0 0 1000 884.1555978527447" font-family="Helvetica, Arial, sans-serif">
+  <title>Flugweg und Messungen FP0001</title>
+  <rect width="1000" height="884.1555978527447" fill="white" />
+  <g id="info">
+    <text x="40" y="45" text-anchor="start" font-size="25" fill="#182536" font-weight="bold">Grundriss FP0001</text>
+    <line x1="40" y1="67" x2="960" y2="67" stroke="#ced9e2" stroke-width="1" />
+    <line x1="40" y1="846.1555978527447" x2="74" y2="846.1555978527447" stroke="#182536" stroke-width="5" />
+    <text x="86" y="851.1555978527447" text-anchor="start" font-size="16" fill="#344961">Messbare Wand</text>
+    <line x1="879.8347525952375" y1="846.1555978527447" x2="960" y2="846.1555978527447" stroke="#182536" stroke-width="2" />
+    <line x1="879.8347525952375" y1="841.1555978527447" x2="879.8347525952375" y2="851.1555978527447" stroke="#182536" stroke-width="2" />
+    <line x1="960" y1="841.1555978527447" x2="960" y2="851.1555978527447" stroke="#182536" stroke-width="2" />
+    <text x="867.8347525952375" y="851.1555978527447" text-anchor="end" font-size="16" fill="#344961">1 m</text>
+  </g>
+  <g id="rooms">
+    <polygon points="101.70340450934735,624.1475560994794 903.3558785569721,624.1475560994794 903.3558785569721,143.15607167090448 101.70340450934735,143.15607167090448" fill="#f1f6fa" />
+  </g>
+  <text x="960" y="45" text-anchor="end" font-size="19" fill="#344961">Messung und Referenz</text>
+  <g id="rays">
+    <line x1="181.86865191410982" y1="383.6518138851919" x2="905.5205300536884" y2="383.6518138851919" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="1" />
+    <line x1="201.90996376530046" y1="383.6518138851919" x2="905.6821805340153" y2="385.49428944957106" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="2" />
+    <line x1="221.95127561649107" y1="383.6518138851919" x2="892.5489087869493" y2="387.1630869695706" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="3" />
+    <line x1="241.9925874676817" y1="383.6518138851919" x2="903.8408481204035" y2="388.8500648540271" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="4" />
+    <line x1="262.0338993188723" y1="383.6518138851919" x2="896.5986394443441" y2="390.2972032224816" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="5" />
+    <line x1="282.07521117006297" y1="383.6518138851919" x2="908.2337607887831" y2="391.84867830850146" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="6" />
+    <line x1="302.11652302125356" y1="383.6518138851919" x2="901.2022874635808" y2="393.06300511958904" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="7" />
+    <line x1="322.15783487244414" y1="383.6518138851919" x2="904.0186640859083" y2="394.31616437398606" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="8" />
+    <line x1="342.1991467236348" y1="383.6518138851919" x2="905.7449837000102" y2="395.45641637106695" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="9" />
+    <line x1="362.2404585748254" y1="383.6518138851919" x2="905.0931855501584" y2="396.4448474315476" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="10" />
+    <line x1="382.281770426016" y1="383.6518138851919" x2="904.230461032451" y2="397.3195213605521" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="11" />
+    <line x1="402.32308227720665" y1="383.6518138851919" x2="905.2381724296675" y2="398.13873377408316" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="12" />
+    <line x1="422.3643941283973" y1="383.6518138851919" x2="902.2929192211298" y2="398.7341753965493" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="13" />
+    <line x1="442.4057059795879" y1="383.6518138851919" x2="902.6847393395248" y2="399.32296501390925" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="14" />
+    <line x1="462.4470178307785" y1="383.6518138851919" x2="907.1081690019474" y2="399.95679811067527" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="15" />
+    <line x1="482.48832968196916" y1="383.6518138851919" x2="906.4765451740894" y2="400.3103562418684" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="16" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="903.4522686349634" y2="400.45545063429387" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="17" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="910.0" y2="235.74729514487143" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="18" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="762.2095589062371" y2="147.36126973991173" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="19" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="613.9353615452559" y2="148.50252869442875" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="20" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="515.097546835283" y2="143.84189493695538" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="21" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="414.4089952539685" y2="132.72095278677918" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="22" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="272.0792815526794" y2="125.0" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="23" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="113.47282688314483" y2="194.31622913561506" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="24" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="99.38919369728083" y2="358.2883667531104" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="25" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="90.0" y2="523.6867576110047" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="26" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="248.9103798961419" y2="604.8979972321868" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="27" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="387.7551491491217" y2="613.3516299482397" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="28" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="484.95732641484847" y2="622.9412141321852" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="29" />
+    <line x1="502.52964153315975" y1="403.69312573638257" x2="485.6240239404907" y2="625.9365142146714" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="30" />
+    <line x1="502.52964153315975" y1="423.73443758757315" x2="486.46010329883154" y2="627.9172804087361" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="31" />
+    <line x1="502.52964153315975" y1="443.7757494387638" x2="488.5409509600058" y2="615.7612237954659" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="32" />
+    <line x1="502.52964153315975" y1="463.81706128995444" x2="489.58658256606276" y2="617.9518396725184" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="33" />
+    <line x1="502.52964153315975" y1="483.858373141145" x2="488.73300667742444" y2="643.1555978527447" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="34" />
+    <line x1="502.52964153315975" y1="503.89968499233566" x2="490.968061615704" y2="633.4446477711749" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="35" />
+    <line x1="502.52964153315975" y1="523.9409968435264" x2="493.1315951900006" y2="626.2191968884837" stroke="#2676d8" stroke-width="1.5" stroke-opacity="0.68" data-measurement="36" />
+  </g>
+  <g id="flight-path">
+    <line x1="181.86865191410982" y1="383.6518138851919" x2="502.52964153315975" y2="383.6518138851919" stroke="#7040bd" stroke-width="3" />
+    <line x1="502.52964153315975" y1="383.6518138851919" x2="502.52964153315975" y2="543.982308694717" stroke="#7040bd" stroke-width="3" />
+  </g>
+  <g id="flight-directions">
+    <path d="M -10 -6 L 3 0 L -10 6 Z" fill="#7040bd" transform="translate(374.26524568553975 383.6518138851919) rotate(-0.0)" stroke="white" stroke-width="1" />
+    <path d="M -10 -6 L 3 0 L -10 6 Z" fill="#7040bd" transform="translate(502.52964153315975 479.85011077090695) rotate(90.0)" stroke="white" stroke-width="1" />
+  </g>
+  <g id="turns">
+    <path d="M 526.5296415331597 383.6518138851919 A 24 24 0 1 0 502.52964153315975 407.6518138851919" fill="none" stroke="#7040bd" stroke-width="2.5" data-turn-deg="270.0">
+      <title>270°</title>
+    </path>
+    <path d="M -10 -6 L 3 0 L -10 6 Z" fill="#7040bd" transform="translate(502.52964153315975 407.6518138851919) rotate(-360.0)" stroke="white" stroke-width="1" />
+  </g>
+  <g id="waypoints">
+    <circle cx="181.86865191410982" cy="383.6518138851919" r="7" fill="#ea630e" stroke="white" stroke-width="2" data-waypoint="1" />
+    <circle cx="502.52964153315975" cy="383.6518138851919" r="7" fill="#7040bd" stroke="white" stroke-width="2" data-waypoint="2" />
+    <rect x="495.52964153315975" y="536.982308694717" width="14" height="14" fill="#7040bd" stroke="white" stroke-width="2" data-waypoint="3" />
+  </g>
+  <g id="walls">
+    <line x1="101.70340450934735" y1="624.1475560994794" x2="903.3558785569721" y2="624.1475560994794" stroke="#182536" stroke-width="5" data-wall="W001" />
+    <line x1="101.70340450934735" y1="624.1475560994794" x2="101.70340450934735" y2="143.15607167090448" stroke="#182536" stroke-width="5" data-wall="W002" />
+    <line x1="903.3558785569721" y1="624.1475560994794" x2="903.3558785569721" y2="143.15607167090448" stroke="#182536" stroke-width="5" data-wall="W003" />
+    <line x1="903.3558785569721" y1="143.15607167090448" x2="101.70340450934735" y2="143.15607167090448" stroke="#182536" stroke-width="5" data-wall="W004" />
+  </g>
+  <g id="openings" />
+  <g id="deviations">
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="905.5205300536884" y2="383.6518138851919" stroke="#cd303f" stroke-width="1.5" data-measurement="1" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="905.6821805340153" y2="385.49428944957106" stroke="#cd303f" stroke-width="1.5" data-measurement="2" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="892.5489087869493" y2="387.1630869695706" stroke="#cd303f" stroke-width="1.5" data-measurement="3" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="903.8408481204035" y2="388.8500648540271" stroke="#cd303f" stroke-width="1.5" data-measurement="4" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="896.5986394443441" y2="390.2972032224816" stroke="#cd303f" stroke-width="1.5" data-measurement="5" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="908.2337607887831" y2="391.84867830850146" stroke="#cd303f" stroke-width="1.5" data-measurement="6" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="901.2022874635808" y2="393.06300511958904" stroke="#cd303f" stroke-width="1.5" data-measurement="7" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="904.0186640859083" y2="394.31616437398606" stroke="#cd303f" stroke-width="1.5" data-measurement="8" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="905.7449837000102" y2="395.45641637106695" stroke="#cd303f" stroke-width="1.5" data-measurement="9" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="905.0931855501584" y2="396.4448474315476" stroke="#cd303f" stroke-width="1.5" data-measurement="10" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="904.230461032451" y2="397.3195213605521" stroke="#cd303f" stroke-width="1.5" data-measurement="11" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="905.2381724296675" y2="398.13873377408316" stroke="#cd303f" stroke-width="1.5" data-measurement="12" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="902.2929192211298" y2="398.7341753965493" stroke="#cd303f" stroke-width="1.5" data-measurement="13" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="902.6847393395248" y2="399.32296501390925" stroke="#cd303f" stroke-width="1.5" data-measurement="14" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="907.1081690019474" y2="399.95679811067527" stroke="#cd303f" stroke-width="1.5" data-measurement="15" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="906.4765451740894" y2="400.3103562418684" stroke="#cd303f" stroke-width="1.5" data-measurement="16" />
+    <line x1="903.3558785569721" y1="383.6518138851919" x2="903.4522686349634" y2="400.45545063429387" stroke="#cd303f" stroke-width="1.5" data-measurement="17" />
+    <line x1="903.3558785569721" y1="217.6241503549561" x2="910.0" y2="235.74729514487143" stroke="#cd303f" stroke-width="1.5" data-measurement="18" />
+    <line x1="743.0253837474472" y1="143.15607167090448" x2="762.2095589062371" y2="147.36126973991173" stroke="#cd303f" stroke-width="1.5" data-measurement="19" />
+    <line x1="602.1462396513014" y1="143.15607167090448" x2="613.9353615452559" y2="148.50252869442875" stroke="#cd303f" stroke-width="1.5" data-measurement="20" />
+    <line x1="502.52964153315975" y1="143.15607167090448" x2="515.097546835283" y2="143.84189493695538" stroke="#cd303f" stroke-width="1.5" data-measurement="21" />
+    <line x1="402.9130434150183" y1="143.15607167090448" x2="414.4089952539685" y2="132.72095278677918" stroke="#cd303f" stroke-width="1.5" data-measurement="22" />
+    <line x1="262.0338993188723" y1="143.15607167090448" x2="272.0792815526794" y2="125.0" stroke="#cd303f" stroke-width="1.5" data-measurement="23" />
+    <line x1="101.70340450934735" y1="217.62415035495602" x2="113.47282688314483" y2="194.31622913561506" stroke="#cd303f" stroke-width="1.5" data-measurement="24" />
+    <line x1="101.70340450934735" y1="383.65181388519187" x2="99.38919369728083" y2="358.2883667531104" stroke="#cd303f" stroke-width="1.5" data-measurement="25" />
+    <line x1="101.70340450934735" y1="549.6794774154278" x2="90.0" y2="523.6867576110047" stroke="#cd303f" stroke-width="1.5" data-measurement="26" />
+    <line x1="262.0338993188723" y1="624.1475560994794" x2="248.9103798961419" y2="604.8979972321868" stroke="#cd303f" stroke-width="1.5" data-measurement="27" />
+    <line x1="402.9130434150183" y1="624.1475560994794" x2="387.7551491491217" y2="613.3516299482397" stroke="#cd303f" stroke-width="1.5" data-measurement="28" />
+    <line x1="502.5296415331597" y1="624.1475560994794" x2="484.95732641484847" y2="622.9412141321852" stroke="#cd303f" stroke-width="1.5" data-measurement="29" />
+    <line x1="502.5296415331597" y1="624.1475560994794" x2="485.6240239404907" y2="625.9365142146714" stroke="#cd303f" stroke-width="1.5" data-measurement="30" />
+    <line x1="502.5296415331597" y1="624.1475560994794" x2="486.46010329883154" y2="627.9172804087361" stroke="#cd303f" stroke-width="1.5" data-measurement="31" />
+    <line x1="502.52964153315975" y1="624.1475560994794" x2="488.5409509600058" y2="615.7612237954659" stroke="#cd303f" stroke-width="1.5" data-measurement="32" />
+    <line x1="502.52964153315975" y1="624.1475560994794" x2="489.58658256606276" y2="617.9518396725184" stroke="#cd303f" stroke-width="1.5" data-measurement="33" />
+    <line x1="502.52964153315975" y1="624.1475560994794" x2="488.73300667742444" y2="643.1555978527447" stroke="#cd303f" stroke-width="1.5" data-measurement="34" />
+    <line x1="502.52964153315975" y1="624.1475560994794" x2="490.968061615704" y2="633.4446477711749" stroke="#cd303f" stroke-width="1.5" data-measurement="35" />
+    <line x1="502.52964153315975" y1="624.1475560994794" x2="493.1315951900006" y2="626.2191968884837" stroke="#cd303f" stroke-width="1.5" data-measurement="36" />
+  </g>
+  <g id="reference-hits">
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="1" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="2" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="3" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="4" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="5" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="6" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="7" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="8" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="9" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="10" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="11" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="12" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="13" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="14" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="15" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="16" />
+    <circle cx="903.3558785569721" cy="383.6518138851919" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="17" />
+    <circle cx="903.3558785569721" cy="217.6241503549561" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="18" />
+    <circle cx="743.0253837474472" cy="143.15607167090448" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="19" />
+    <circle cx="602.1462396513014" cy="143.15607167090448" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="20" />
+    <circle cx="502.52964153315975" cy="143.15607167090448" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="21" />
+    <circle cx="402.9130434150183" cy="143.15607167090448" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="22" />
+    <circle cx="262.0338993188723" cy="143.15607167090448" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="23" />
+    <circle cx="101.70340450934735" cy="217.62415035495602" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="24" />
+    <circle cx="101.70340450934735" cy="383.65181388519187" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="25" />
+    <circle cx="101.70340450934735" cy="549.6794774154278" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="26" />
+    <circle cx="262.0338993188723" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="27" />
+    <circle cx="402.9130434150183" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="28" />
+    <circle cx="502.5296415331597" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="29" />
+    <circle cx="502.5296415331597" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="30" />
+    <circle cx="502.5296415331597" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="31" />
+    <circle cx="502.52964153315975" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="32" />
+    <circle cx="502.52964153315975" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="33" />
+    <circle cx="502.52964153315975" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="34" />
+    <circle cx="502.52964153315975" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="35" />
+    <circle cx="502.52964153315975" cy="624.1475560994794" r="7" fill="#008558" stroke="white" stroke-width="1.3" data-measurement="36" />
+  </g>
+  <g id="hits">
+    <circle cx="905.5205300536884" cy="383.6518138851919" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="1" />
+    <circle cx="905.6821805340153" cy="385.49428944957106" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="2" />
+    <circle cx="892.5489087869493" cy="387.1630869695706" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="3" />
+    <circle cx="903.8408481204035" cy="388.8500648540271" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="4" />
+    <circle cx="896.5986394443441" cy="390.2972032224816" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="5" />
+    <circle cx="908.2337607887831" cy="391.84867830850146" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="6" />
+    <circle cx="901.2022874635808" cy="393.06300511958904" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="7" />
+    <circle cx="904.0186640859083" cy="394.31616437398606" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="8" />
+    <circle cx="905.7449837000102" cy="395.45641637106695" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="9" />
+    <circle cx="905.0931855501584" cy="396.4448474315476" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="10" />
+    <circle cx="904.230461032451" cy="397.3195213605521" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="11" />
+    <circle cx="905.2381724296675" cy="398.13873377408316" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="12" />
+    <circle cx="902.2929192211298" cy="398.7341753965493" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="13" />
+    <circle cx="902.6847393395248" cy="399.32296501390925" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="14" />
+    <circle cx="907.1081690019474" cy="399.95679811067527" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="15" />
+    <circle cx="906.4765451740894" cy="400.3103562418684" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="16" />
+    <circle cx="903.4522686349634" cy="400.45545063429387" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="17" />
+    <circle cx="910.0" cy="235.74729514487143" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="18" />
+    <circle cx="762.2095589062371" cy="147.36126973991173" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="19" />
+    <circle cx="613.9353615452559" cy="148.50252869442875" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="20" />
+    <circle cx="515.097546835283" cy="143.84189493695538" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="21" />
+    <circle cx="414.4089952539685" cy="132.72095278677918" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="22" />
+    <circle cx="272.0792815526794" cy="125.0" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="23" />
+    <circle cx="113.47282688314483" cy="194.31622913561506" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="24" />
+    <circle cx="99.38919369728083" cy="358.2883667531104" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="25" />
+    <circle cx="90.0" cy="523.6867576110047" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="26" />
+    <circle cx="248.9103798961419" cy="604.8979972321868" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="27" />
+    <circle cx="387.7551491491217" cy="613.3516299482397" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="28" />
+    <circle cx="484.95732641484847" cy="622.9412141321852" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="29" />
+    <circle cx="485.6240239404907" cy="625.9365142146714" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="30" />
+    <circle cx="486.46010329883154" cy="627.9172804087361" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="31" />
+    <circle cx="488.5409509600058" cy="615.7612237954659" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="32" />
+    <circle cx="489.58658256606276" cy="617.9518396725184" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="33" />
+    <circle cx="488.73300667742444" cy="643.1555978527447" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="34" />
+    <circle cx="490.968061615704" cy="633.4446477711749" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="35" />
+    <circle cx="493.1315951900006" cy="626.2191968884837" r="4.5" fill="#cd303f" stroke="white" stroke-width="1.3" data-measurement="36" />
+  </g>
+  <g id="sensor" transform="translate(181.86865191410982 383.6518138851919) rotate(0.0)">
+    <path d="M 0 -3 H 22 V -8 L 37 0 L 22 8 V 3 H 0 Z" fill="#ea630e" stroke="white" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="9" fill="#ea630e" stroke="white" stroke-width="2" />
+  </g>
+  <g id="scan-info">
+    <circle cx="57" cy="804.1555978527447" r="6" fill="#ea630e" />
+    <text x="86" y="809.1555978527447" text-anchor="start" font-size="16" fill="#344961">Sensor und Startwinkel</text>
+    <line x1="285" y1="804.1555978527447" x2="319" y2="804.1555978527447" stroke="#2676d8" stroke-width="2" />
+    <text x="331" y="809.1555978527447" text-anchor="start" font-size="16" fill="#344961">Messstrahl</text>
+    <circle cx="464" cy="804.1555978527447" r="5" fill="#cd303f" />
+    <text x="483" y="809.1555978527447" text-anchor="start" font-size="16" fill="#344961">Messpunkt</text>
+    <text x="960" y="809.1555978527447" text-anchor="end" font-size="16" fill="#344961" font-weight="bold">36 von 36 gültig</text>
+    <circle cx="57" cy="762.1555978527447" r="6" fill="#008558" />
+    <text x="86" y="767.1555978527447" text-anchor="start" font-size="16" fill="#344961">Referenzpunkt</text>
+    <line x1="447" y1="762.1555978527447" x2="481" y2="762.1555978527447" stroke="#cd303f" stroke-width="1.5" />
+    <text x="493" y="767.1555978527447" text-anchor="start" font-size="16" fill="#344961">Abweichung</text>
+  </g>
+  <g id="flight-info">
+    <line x1="40" y1="720.1555978527447" x2="74" y2="720.1555978527447" stroke="#7040bd" stroke-width="3" />
+    <path d="M -10 -6 L 3 0 L -10 6 Z" fill="#7040bd" transform="translate(66 720.1555978527447) rotate(0)" stroke="white" stroke-width="1" />
+    <text x="86" y="725.1555978527447" text-anchor="start" font-size="16" fill="#344961">Flugweg</text>
+    <circle cx="207" cy="720.1555978527447" r="6" fill="#7040bd" />
+    <text x="225" y="725.1555978527447" text-anchor="start" font-size="16" fill="#344961">Wegpunkt</text>
+    <rect x="350" y="714.1555978527447" width="12" height="12" fill="#7040bd" />
+    <text x="375" y="725.1555978527447" text-anchor="start" font-size="16" fill="#344961">Ziel</text>
+    <text x="677" y="727.1555978527447" text-anchor="middle" font-size="23" fill="#7040bd">↻</text>
+    <text x="697" y="725.1555978527447" text-anchor="start" font-size="16" fill="#344961">Drehung im Stand</text>
+  </g>
+</svg>

@@ -2,6 +2,7 @@ import math
 
 from software.sensor_simulation.measurement import Measurement, ReferenceMeasurement
 from software.sensor_simulation.pose import Pose, is_valid_position
+from software.sensor_simulation.pose_errors import get_estimated_pose
 from software.sensor_simulation.raycasting import cast_ray, get_ray_length
 from software.sensor_simulation.sensor_errors import (
     SensorErrors,
@@ -11,6 +12,12 @@ from software.sensor_simulation.sensor_errors import (
     get_distance_error,
     get_outlier_error,
     is_dropout,
+)
+from software.sensor_simulation.trajectory import (
+    build_movement_boundaries,
+    build_trajectory,
+    get_pose_at,
+    require_valid_path,
 )
 from software.shared.geometry.floor_plan_validation import require_valid_floor_plan
 from software.shared.geometry.openings import build_measurement_geometry
@@ -37,10 +44,13 @@ def _range_status(distance, min_range, max_range):
 
 
 def measure(segments, pose, measurement_id, timestamp, min_range=0, max_range=None,
-            ray_length=None, errors=None, generators=None):
+            ray_length=None, errors=None, generators=None, pose_errors=None):
     if not isinstance(pose, Pose):
         raise ValueError("Ungültige Sensorpose.")
     _check_range(min_range, max_range)
+
+    if generators is None and (errors is not None or pose_errors is not None):
+        generators = create_error_generators()
 
     beam_angle = pose.yaw_deg
     distance_error = 0
@@ -49,9 +59,6 @@ def measure(segments, pose, measurement_id, timestamp, min_range=0, max_range=No
     if errors is not None:
         if not isinstance(errors, SensorErrors):
             raise ValueError("Ungültiges Fehlermodell.")
-        if generators is None:
-            generators = create_error_generators()
-
         # Auch für fehlende Treffer alle Zufallswerte der Messung verbrauchen.
         beam_angle += get_beam_angle_error(errors, generators["angle"])
         distance_error = get_distance_error(errors, generators["distance"])
@@ -73,13 +80,17 @@ def measure(segments, pose, measurement_id, timestamp, min_range=0, max_range=No
         if status == "valid":
             distance = measured
 
-    measurement = Measurement(measurement_id, timestamp, pose, distance, status)
+    # Auch bei einem Messausfall wird die Pose zum selben Zeitpunkt geschätzt.
+    reported_pose = pose
+    if pose_errors is not None:
+        reported_pose = get_estimated_pose(pose, timestamp, pose_errors, generators)
+    measurement = Measurement(measurement_id, timestamp, reported_pose, distance, status)
     return measurement, reference
 
 
 def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
                     angle_step_deg=5, frequency_hz=20, min_range=0, max_range=None,
-                    errors=None, seed=None):
+                    errors=None, seed=None, pose_errors=None):
     _check_number(start_angle_deg, "Startwinkel")
     _check_number(scan_angle_deg, "Scanwinkel")
     _check_number(angle_step_deg, "Winkelschritt")
@@ -106,7 +117,7 @@ def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
             ray_length += distance_to_start
 
     generators = None
-    if errors is not None:
+    if errors is not None or pose_errors is not None:
         generators = create_error_generators(seed)
 
     measurements = []
@@ -125,7 +136,50 @@ def scan_stationary(plan, position, start_angle_deg=0, scan_angle_deg=360,
         timestamp = index / frequency_hz
         measurement, reference = measure(
             segments, pose, index + 1, timestamp, min_range, max_range, ray_length,
-            errors, generators
+            errors, generators, pose_errors
+        )
+        measurements.append(measurement)
+        references.append(reference)
+
+    return measurements, references
+
+
+def scan_trajectory(plan, waypoints, speed=0.5, turn_speed_deg_s=90, start_angle_deg=None,
+                    frequency_hz=20, min_range=0, max_range=None, errors=None, seed=None,
+                    pose_errors=None):
+    _check_number(frequency_hz, "Messfrequenz")
+    if frequency_hz <= 0:
+        raise ValueError("Messfrequenz muss positiv sein.")
+    _check_range(min_range, max_range)
+
+    require_valid_floor_plan(plan)
+    segments = build_measurement_geometry(plan)
+    boundaries = build_movement_boundaries(plan, segments)
+    require_valid_path(plan, waypoints, boundaries)
+    trajectory = build_trajectory(waypoints, speed, turn_speed_deg_s, start_angle_deg)
+
+    # Die vollständige Außengrenze deckt jeden Messstandort ab.
+    ray_length = get_ray_length(boundaries)
+    generators = None
+    if errors is not None or pose_errors is not None:
+        generators = create_error_generators(seed)
+
+    duration = trajectory[-1].timestamp
+    steps = duration * frequency_hz
+    if not math.isfinite(steps):
+        raise ValueError("Zu viele Messungen.")
+
+    measurements = []
+    references = []
+    # Ein gemeinsamer Messtakt über alle Flüge, Drehungen und Pausen.
+    for index in range(math.ceil(steps)):
+        timestamp = index / frequency_hz
+        if math.isclose(timestamp, duration, rel_tol=1e-14):
+            break
+        pose = get_pose_at(trajectory, timestamp)
+        measurement, reference = measure(
+            segments, pose, index + 1, timestamp, min_range, max_range, ray_length,
+            errors, generators, pose_errors
         )
         measurements.append(measurement)
         references.append(reference)

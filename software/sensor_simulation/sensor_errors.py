@@ -50,7 +50,8 @@ def create_error_generators(seed=None):
 
     source = random.Random(seed)
     generators = {}
-    for name in ("distance", "angle", "dropout", "outlier"):
+    # Die Reihenfolge erhält die bisherigen Zufallsfolgen für den Sensor.
+    for name in ("distance", "angle", "dropout", "outlier", "position_x", "position_y", "yaw"):
         generators[name] = random.Random(source.getrandbits(64))
     return generators
 
